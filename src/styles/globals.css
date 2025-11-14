@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    @apply antialiased;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    background: linear-gradient(180deg, #0a0e1a 0%, #121212 50%, #0a0e1a 100%);
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  p {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 1rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glass-card-accent {
+    background: linear-gradient(135deg, rgba(0, 123, 255, 0.12) 0%, rgba(138, 43, 226, 0.08) 100%);
+    border: 1px solid rgba(0, 195, 255, 0.3);
+    border-radius: 1rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px 0 rgba(0, 123, 255, 0.2);
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #00c3ff 0%, #007BFF 50%, #8A2BE2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-button {
+    background: linear-gradient(135deg, #007BFF 0%, #0099ff 50%, #00c3ff 100%);
+    box-shadow: 0 4px 20px rgba(0, 123, 255, 0.4);
+  }
+
+  .gradient-button:hover {
+    background: linear-gradient(135deg, #0066cc 0%, #007BFF 50%, #0099ff 100%);
+    box-shadow: 0 6px 28px rgba(0, 123, 255, 0.6);
+  }
+}
