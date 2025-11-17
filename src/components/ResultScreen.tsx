@@ -9,15 +9,16 @@ interface ResultScreenProps {
 
 export function ResultScreen({ onReset }: ResultScreenProps) {
     const [feedback, setFeedback] = useState<'up' | 'down' | null>(null);
-    const riskScore = 82;
+
+    const riskScore = 82; // 위험도
 
     const chartData = [
+        //PieChart 데이터
         { name: 'Risk', value: riskScore },
         { name: 'Safe', value: 100 - riskScore },
     ];
 
     const riskFactors = [
-        { label: '텔레그램 연락 유도', value: 35 },
         { label: "사업자번호 '휴폐업' 확인", value: 28 },
         { label: '비현실적 급여 제시', value: 19 },
     ];

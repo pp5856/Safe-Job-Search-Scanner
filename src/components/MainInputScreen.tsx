@@ -23,7 +23,7 @@ export function MainInputScreen({ onAnalyze }: MainInputScreenProps) {
                 </div>
                 <h1 className="gradient-text">안전 구직 스캐너</h1>
                 <p className="text-[#EFEFEF]/80">
-                    AI가 공공 데이터와 공고를 교차 분석합니다.
+                    AI 분석으로 채용 공고의 위험도를 확인해 보세요.
                 </p>
             </div>
 
