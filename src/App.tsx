@@ -2,16 +2,20 @@ import { useState } from 'react';
 import { MainInputScreen } from './components/MainInputScreen';
 import { AnalysisLoadingScreen } from './components/AnalysisLoadingScreen';
 import { ResultScreen } from './components/ResultScreen';
+import { AnalyzeResponse } from './api/api.types';
 
+// App.tsx
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<'input' | 'loading' | 'result'>('input');
+  // 결과 데이터를 저장할 State
+  const [analysisResult, setAnalysisResult] = useState<AnalyzeResponse | null>(null);
 
-  const handleAnalyze = () => {
+  const handleAnalyze = (result: AnalyzeResponse) => {
+    setAnalysisResult(result);
     setCurrentScreen('loading');
-    // Simulate API call
     setTimeout(() => {
       setCurrentScreen('result');
-    }, 3000);
+    }, 1500);
   };
 
   const handleReset = () => {
@@ -23,7 +27,9 @@ export default function App() {
       <div className="w-full max-w-md">
         {currentScreen === 'input' && <MainInputScreen onAnalyze={handleAnalyze} />}
         {currentScreen === 'loading' && <AnalysisLoadingScreen />}
-        {currentScreen === 'result' && <ResultScreen onReset={handleReset} />}
+        {currentScreen === 'result' && analysisResult && (
+            <ResultScreen result={analysisResult} onReset={handleReset} />
+        )}
       </div>
     </div>
   );
