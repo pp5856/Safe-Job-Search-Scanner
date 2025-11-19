@@ -39,47 +39,6 @@ export function MainInputScreen({ onAnalyze }: MainInputScreenProps) {
 
             {/* Checklist */}
             <div className="space-y-3">
-                {/* Business Number */}
-                <div className="glass-card p-4">
-                    <div className="flex items-center justify-between mb-3">
-                        <label className="text-[#EFEFEF]">사업자등록번호</label>
-                        <div className="flex gap-2">
-                            <button
-                                onClick={() => setHasBusinessNumber(true)}
-                                className={`px-3 py-1 rounded-lg transition-all text-sm ${
-                                    hasBusinessNumber
-                                        ? 'bg-[#007BFF] text-white'
-                                        : 'bg-[#EFEFEF]/10 text-[#EFEFEF]/50 hover:bg-[#EFEFEF]/20'
-                                }`}
-                            >
-                                예
-                            </button>
-                            <button
-                                onClick={() => {
-                                    setHasBusinessNumber(false);
-                                    setBusinessNumber('');
-                                }}
-                                className={`px-3 py-1 rounded-lg transition-all text-sm ${
-                                    !hasBusinessNumber
-                                        ? 'bg-[#EFEFEF]/30 text-white'
-                                        : 'bg-[#EFEFEF]/10 text-[#EFEFEF]/50 hover:bg-[#EFEFEF]/20'
-                                }`}
-                            >
-                                아니오
-                            </button>
-                        </div>
-                    </div>
-                    {hasBusinessNumber && (
-                        <input
-                            type="text"
-                            value={businessNumber}
-                            onChange={(e) => setBusinessNumber(e.target.value)}
-                            placeholder="123-45-67890"
-                            className="w-full bg-transparent text-[#EFEFEF] placeholder:text-[#EFEFEF]/30 outline-none border-t border-[#EFEFEF]/10 pt-3"
-                        />
-                    )}
-                </div>
-
                 {/* Country Dropdown */}
                 <div className="glass-card p-4">
                     <label className="block text-[#EFEFEF] mb-2">
@@ -124,6 +83,47 @@ export function MainInputScreen({ onAnalyze }: MainInputScreenProps) {
                         </select>
                         <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 w-5 h-5 text-[#EFEFEF]/50 pointer-events-none" />
                     </div>
+                </div>
+
+                {/* Business Number */}
+                <div className="glass-card p-4">
+                    <div className="flex items-center justify-between mb-3">
+                        <label className="text-[#EFEFEF]">사업자등록번호</label>
+                        <div className="flex gap-2">
+                            <button
+                                onClick={() => setHasBusinessNumber(true)}
+                                className={`px-3 py-1 rounded-lg transition-all text-sm ${
+                                    hasBusinessNumber
+                                        ? 'bg-[#007BFF] text-white'
+                                        : 'bg-[#EFEFEF]/10 text-[#EFEFEF]/50 hover:bg-[#EFEFEF]/20'
+                                }`}
+                            >
+                                예
+                            </button>
+                            <button
+                                onClick={() => {
+                                    setHasBusinessNumber(false);
+                                    setBusinessNumber('');
+                                }}
+                                className={`px-3 py-1 rounded-lg transition-all text-sm ${
+                                    !hasBusinessNumber
+                                        ? 'bg-[#EFEFEF]/30 text-white'
+                                        : 'bg-[#EFEFEF]/10 text-[#EFEFEF]/50 hover:bg-[#EFEFEF]/20'
+                                }`}
+                            >
+                                아니오
+                            </button>
+                        </div>
+                    </div>
+                    {hasBusinessNumber && (
+                        <input
+                            type="text"
+                            value={businessNumber}
+                            onChange={(e) => setBusinessNumber(e.target.value)}
+                            placeholder="123-45-67890"
+                            className="w-full bg-transparent text-[#EFEFEF] placeholder:text-[#EFEFEF]/30 outline-none border-t border-[#EFEFEF]/10 pt-3"
+                        />
+                    )}
                 </div>
 
                 {/* Unrealistic Salary */}

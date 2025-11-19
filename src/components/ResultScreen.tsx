@@ -122,8 +122,9 @@ export function ResultScreen({ onReset }: ResultScreenProps) {
             </div>
 
             {/* XAI Explanation Section */}
-            <div className="glass-card p-6 space-y-4 relative overflow-hidden">
-                {/* Background accent */}
+            {/* <div className="glass-card p-6 space-y-4 relative overflow-hidden"> */}
+            {/* Background accent */}
+            {/*                 
                 <div
                     className="absolute top-0 left-0 w-full h-1"
                     style={{
@@ -176,7 +177,7 @@ export function ResultScreen({ onReset }: ResultScreenProps) {
                         </motion.div>
                     ))}
                 </div>
-            </div>
+            </div> */}
 
             {/* Feedback Section */}
             <div className="glass-card-accent p-6 space-y-4">
